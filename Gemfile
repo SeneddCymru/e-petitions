@@ -30,6 +30,8 @@ gem 'lograge'
 gem 'logstash-logger'
 gem 'jbuilder'
 gem 'image_processing'
+gem 'mini_magick', require: false
+gem 'ruby-vips', require: false
 gem 'maxminddb'
 gem 'redcarpet'
 gem 'scrypt'
