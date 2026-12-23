@@ -41,6 +41,25 @@ RSpec.describe 'Requests containing invalid characters are rejected', type: :req
     expect(response.status).to eq 200
   end
 
+  context "when signing a petition" do
+    let!(:petition) { FactoryBot.create(:open_petition) }
+
+    it 'returns 400 when confirming a signature with parameters that are not a hash' do
+      post "/petitions/#{petition.id}/signatures/new", params: { signature: "invalid" }
+      expect(response.status).to eq 400
+    end
+
+    it 'returns 400 when creating a signature with parameters that are not a hash' do
+      post "/petitions/#{petition.id}/signatures", params: { signature: "invalid" }
+      expect(response.status).to eq 400
+    end
+  end
+
+  it 'returns 400 when sending feedback with parameters that are not a hash' do
+    post "/feedback", params: { feedback: "invalid" }
+    expect(response.status).to eq 400
+  end
+
   context "when logged in as an admin" do
     let(:user_attributes) do
       {
