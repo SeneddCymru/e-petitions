@@ -1019,6 +1019,11 @@ cy-GB:
                 <td>Mae hyn yn cadw’ch gwybodaeth yn ddiogel wrth i chi ddefnyddio’r gwasanaeth deisebau</td>
                 <td>Pan fyddwch chi’n cau’ch porwr</td>
               </tr>
+              <tr>
+                <td>signed_tokens</td>
+                <td>Cyfeirnodau a gynhyrchir ar hap a ddefnyddir i nodi pa ddolenni rydych chi wedi’u clicio i gadarnhau’ch cyfeiriad e-bost.</td>
+                <td>Pan fyddwch chi’n cau’ch porwr</td>
+              </tr>
             </tbody>
           </table>
         </section>
