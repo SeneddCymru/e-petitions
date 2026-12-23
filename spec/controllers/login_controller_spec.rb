@@ -80,6 +80,10 @@ RSpec.describe LoginController, type: :controller do
           expect(response.headers["Set-Cookie"]).to match(/login=.*; httponly/i)
         end
 
+        it "doesn't make the login cookie SameSite=Strict" do
+          expect(response.headers["Set-Cookie"]).not_to match(/login=.*; samesite=strict/i)
+        end
+
         it "redirects to the home page" do
           expect(response).to redirect_to("https://petitions.senedd.wales/")
         end
