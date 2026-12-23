@@ -21,6 +21,26 @@ RSpec.describe 'Requests containing invalid characters are rejected', type: :req
     expect(response.status).to eq 400
   end
 
+  it 'returns 404 for an admin route spoofing the moderation host with X-Forwarded-Host' do
+    get "/admin/status.json", headers: { "X-Forwarded-Host" => "moderate.petitions.senedd.wales" }
+    expect(response.status).to eq 404
+  end
+
+  it 'returns 404 for an admin route spoofing the moderation host with Forwarded' do
+    get "/admin/status.json", headers: { "Forwarded" => "host=moderate.petitions.senedd.wales" }
+    expect(response.status).to eq 404
+  end
+
+  it 'returns 200 for a public route with a spoofed X-Forwarded-Host' do
+    get "/petitions", headers: { "X-Forwarded-Host" => "evil.example.com" }
+    expect(response.status).to eq 200
+  end
+
+  it 'returns 200 for a Forwarded header that disagrees with X-Forwarded-For' do
+    get "/petitions", headers: { "Forwarded" => "for=1.2.3.4", "X-Forwarded-For" => "5.6.7.8" }
+    expect(response.status).to eq 200
+  end
+
   context "when logged in as an admin" do
     let(:user_attributes) do
       {
