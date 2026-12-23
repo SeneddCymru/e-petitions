@@ -16,7 +16,7 @@ class LoginController < LocalizedController
   def create
     respond_to do |format|
       if @login.save
-        cookies[:login] = Site.login_digest
+        cookies[:login] = { value: Site.login_digest, httponly: true }
 
         format.html do
           redirect_to home_url
