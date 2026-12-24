@@ -20,7 +20,7 @@ x-application: &application
     - dnsmasq
     - postgres
   dns:
-    - 172.66.99.53
+    - 10.213.99.53
 
 x-environment: &environment
   DATABASE_URL: "postgres://postgres:fUG1DnZpy1rNkxiO@postgres:5432"
@@ -40,7 +40,7 @@ services:
       - NET_ADMIN
     networks:
       default:
-        ipv4_address: 172.66.99.53
+        ipv4_address: 10.213.99.53
 
   postgres:
     image: welsh-petitions/postgis
@@ -73,7 +73,7 @@ services:
       - "127.0.0.1:3000:3000"
     networks:
       default:
-        ipv4_address: 172.66.99.31
+        ipv4_address: 10.213.99.31
     stdin_open: true
     tty: true
     init: true
@@ -88,15 +88,15 @@ services:
     stdin_open: true
     tty: true
     dns:
-      - 172.66.99.53
+      - 10.213.99.53
 
 networks:
   default:
     ipam:
       config:
-        - subnet: 172.66.0.0/16
-          ip_range: 172.66.99.0/24
-          gateway: 172.66.99.254
+        - subnet: 10.213.0.0/16
+          ip_range: 10.213.99.0/24
+          gateway: 10.213.99.254
 
 volumes:
   bundle:
