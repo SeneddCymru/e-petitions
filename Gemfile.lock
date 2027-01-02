@@ -502,7 +502,6 @@ DEPENDENCIES
   bundler-audit
   capybara
   chunky_png!
-  connection_pool
   csv
   cucumber-rails
   database_cleaner
